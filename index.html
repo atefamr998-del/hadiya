@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>هدية — رسالتك في صندوق صغير</title>
+<meta name="description" content="اكتب رسالتك، اختار شكل الهدية، وابعت الرابط. يفتحها اللي بتحبُه ويلاقي كلامك جوّاها.">
+<meta name="theme-color" content="#08131f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2308131f'/%3E%3Crect x='7' y='13' width='18' height='12' rx='2' fill='%23e3bd7c'/%3E%3Crect x='6' y='9' width='20' height='5' rx='1.5' fill='%23f0d6a4'/%3E%3Crect x='14.5' y='9' width='3' height='16' fill='%23b98c45'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="هدية">
+<meta property="og:title" content="هدية — رسالتك في صندوق صغير">
+<meta property="og:description" content="اكتب رسالتك وابعت الهدية برابط واحد. يفتحها اللي بتحبُه، يفتح الصندوق، ويلاقي كلامك جوّاه.">
+<meta property="og:url" content="https://atefamr998-del.github.io/hadiya/">
+<meta property="og:image" content="https://atefamr998-del.github.io/hadiya/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="هدية — رسالتك في صندوق صغير">
+<meta name="twitter:description" content="اكتب رسالتك وابعت الهدية برابط واحد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-0:#050e17;
+    --navy-1:#08131f;
+    --navy-2:#0d2033;
+    --navy-3:#15304a;
+    --gold:#e3bd7c;
+    --gold-soft:#f4ddaa;
+    --gold-dim:#a9853f;
+    --ink:#eef3f9;
+    --ink-dim:#a2b4c8;
+    --line:rgba(227,189,124,.20);
+    --glass:rgba(255,255,255,.045);
+    --radius:20px;
+    --ribbon:#c9a25a;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    min-height:100dvh;
+    background:
+      radial-gradient(1100px 620px at 50% -12%, rgba(227,189,124,.13), transparent 62%),
+      radial-gradient(760px 520px at 88% 108%, rgba(48,104,140,.20), transparent 65%),
+      linear-gradient(180deg, var(--navy-1) 0%, var(--navy-0) 100%);
+    color:var(--ink);
+    font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size:26px 26px;opacity:.35;
+    mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+    -webkit-mask-image:radial-gradient(circle at 50% 30%, #000 0%, transparent 78%);
+  }
+  main{position:relative;z-index:1;max-width:470px;margin:0 auto;padding:26px 20px calc(34px + env(safe-area-inset-bottom))}
+  .screen[hidden]{display:none}
+
+  /* ---------- brand ---------- */
+  .brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(160deg, rgba(227,189,124,.22), rgba(227,189,124,.04));
+    border:1px solid var(--line)}
+  .brand-mark svg{width:19px;height:19px;display:block}
+  .brand h1{font-size:21px;font-weight:700;margin:0;letter-spacing:.2px}
+  .brand .tag{font-size:11.5px;color:var(--gold-dim);margin-inline-start:auto;letter-spacing:.3px}
+  .lede{font-size:14.5px;line-height:1.85;color:var(--ink-dim);margin:0 0 22px;font-weight:300}
+  .lede b{color:var(--gold-soft);font-weight:500}
+
+  /* ---------- form ---------- */
+  form{display:flex;flex-direction:column;gap:18px}
+  .field{display:flex;flex-direction:column;gap:9px}
+  .label{font-size:12.5px;color:var(--gold);letter-spacing:.4px;display:flex;align-items:center;gap:8px}
+  .label .counter{margin-inline-start:auto;color:var(--ink-dim);font-size:11.5px;letter-spacing:0;font-variant-numeric:tabular-nums}
+  input[type=text],textarea{
+    width:100%;background:var(--glass);border:1px solid rgba(255,255,255,.09);
+    border-radius:14px;color:var(--ink);font-family:inherit;font-size:16px;font-weight:400;
+    padding:13px 15px;outline:none;transition:border-color .2s, background .2s;
+    -webkit-appearance:none;appearance:none;
+  }
+  textarea{min-height:132px;resize:vertical;line-height:1.9;font-size:15.5px}
+  input::placeholder,textarea::placeholder{color:rgba(162,180,200,.55)}
+  input:focus,textarea:focus{border-color:rgba(227,189,124,.55);background:rgba(255,255,255,.07)}
+  .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .chip{
+    display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 6px 10px;
+    background:var(--glass);border:1px solid rgba(255,255,255,.09);border-radius:14px;
+    color:var(--ink-dim);font-family:inherit;font-size:12.5px;cursor:pointer;transition:.18s;
+  }
+  .chip.is-on{border-color:rgba(227,189,124,.62);color:var(--gold-soft);background:rgba(227,189,124,.09)}
+  .chip-art{width:34px;height:26px;border-radius:4px;background:linear-gradient(160deg,#23445f,#112a41);position:relative;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+  .chip-art::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:6px;transform:translateX(-50%);background:var(--gold-dim);opacity:.9}
+  .art-env{border-radius:3px;height:23px}
+  .art-env::after{width:0;height:0;background:none;border-left:17px solid transparent;border-right:17px solid transparent;border-top:11px solid #2a4f6c;left:0;transform:none;top:0}
+  .art-tin{height:17px;margin-top:4px}
+  .swatches{display:flex;gap:12px;align-items:center;padding:2px 0}
+  .sw{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0;
+    box-shadow:0 0 0 1px rgba(255,255,255,.14) inset;transition:.18s;position:relative}
+  .sw.is-on{border-color:var(--gold-soft);transform:scale(1.08)}
+  .sw.is-on::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(227,189,124,.35)}
+
+  .btn-primary{
+    width:100%;border:0;border-radius:15px;padding:16px;font-family:inherit;font-size:16px;font-weight:700;
+    color:#20180a;background:linear-gradient(180deg,#f0d29a,#d9ae67);
+    box-shadow:0 14px 30px -14px rgba(227,189,124,.75), inset 0 1px 0 rgba(255,255,255,.5);
+    cursor:pointer;transition:transform .15s, filter .2s;
+  }
+  .btn-primary:active{transform:translateY(1px) scale(.995)}
+  .btn-soft,.btn-ghost{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;
+    font-family:inherit;font-size:13.5px;border-radius:12px;padding:12px 14px;cursor:pointer;transition:.18s;
+    border:1px solid var(--line);color:var(--gold-soft);background:rgba(227,189,124,.07);
+  }
+  .btn-soft:hover{background:rgba(227,189,124,.13)}
+  .hint{font-size:12.5px;color:#e39a9a;margin:0}
+  .hint[hidden]{display:none}
+
+  /* ---------- result ---------- */
+  .result[hidden]{display:none}
+  .result{margin-top:24px;padding:18px;border-radius:var(--radius);background:var(--glass);
+    border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;
+    animation:rise .45s cubic-bezier(.2,.9,.2,1) both}
+  .linkrow{display:flex;gap:8px}
+  .linkrow input{flex:1;min-width:0;font-size:12.5px;padding:11px 12px;direction:ltr;text-align:left;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-dim)}
+  .result-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .wa{color:#c8f0d8;border-color:rgba(120,220,160,.28);background:rgba(37,211,102,.09)}
+  .tiny{font-size:11.5px;color:rgba(162,180,200,.75);margin:0;line-height:1.7}
+
+  /* ---------- gift ---------- */
+  #screen-gift{display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:16px;min-height:calc(100dvh - 90px)}
+  .from{font-size:14px;color:var(--ink-dim);margin:6px 0 0;letter-spacing:.2px}
+  .from b{color:var(--gold-soft);font-weight:500}
+  .gift-wrap{background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;
+    margin-top:auto;margin-bottom:auto;-webkit-tap-highlight-color:transparent}
+  .gift{position:relative;width:226px;height:214px;transition:transform .5s}
+  .gift-wrap:active .gift{transform:scale(.985)}
+  .gift::after{content:"";position:absolute;left:50%;bottom:-14px;width:170px;height:22px;transform:translateX(-50%);
+    background:radial-gradient(closest-side, rgba(0,0,0,.55), transparent);filter:blur(3px)}
+  .box{position:absolute;bottom:0;left:0;right:0;height:134px;border-radius:13px;
+    background:
+      linear-gradient(90deg, rgba(0,0,0,.35), rgba(0,0,0,0) 18%, rgba(0,0,0,0) 82%, rgba(0,0,0,.35)),
+      linear-gradient(165deg,#1d3d58 0%,#122b41 55%,#0b1e2e 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.10), inset 0 0 0 1px rgba(255,255,255,.05), 0 20px 34px -22px #000;
+    transition:transform .7s cubic-bezier(.2,.9,.2,1)}
+  .lid{position:absolute;bottom:126px;left:-10px;right:-10px;height:50px;border-radius:10px;
+    background:linear-gradient(165deg,#27506e,#16334a);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 12px 20px -14px #000;
+    transform-origin:50% 100%;transition:transform .85s cubic-bezier(.34,1.2,.4,1), opacity .7s .1s}
+  .ribbon-v{position:absolute;top:0;bottom:0;left:50%;width:24px;transform:translateX(-50%);
+    background:linear-gradient(90deg, rgba(0,0,0,.22), var(--ribbon) 30%, #fff3d6 50%, var(--ribbon) 70%, rgba(0,0,0,.22));
+    opacity:.95}
+  .ribbon-h{position:absolute;left:0;right:0;top:34%;height:18px;
+    background:linear-gradient(180deg, rgba(0,0,0,.18), var(--ribbon) 35%, #fff3d6 50%, var(--ribbon) 65%, rgba(0,0,0,.18));
+    opacity:.95}
+  .lid .ribbon-v{width:24px}
+  .bow{position:absolute;left:50%;top:-40px;width:112px;height:58px;transform:translateX(-50%)}
+  .bow i{position:absolute;top:6px;width:50px;height:42px;
+    border-radius:78% 22% 68% 32% / 62% 38% 62% 38%;
+    background:linear-gradient(145deg,#f9e6bd,var(--ribbon) 55%,rgba(0,0,0,.18));
+    box-shadow:0 6px 12px -6px rgba(0,0,0,.8), inset 0 1px 0 rgba(255,255,255,.5)}
+  .bow i:first-child{left:0;transform:rotate(-16deg)}
+  .bow i:last-child{right:0;transform:rotate(16deg) scaleX(-1)}
+  .bow::after{content:"";position:absolute;left:50%;top:16px;width:22px;height:22px;border-radius:50%;
+    transform:translateX(-50%);background:radial-gradient(circle at 34% 28%,#fffaf0,var(--ribbon) 75%);
+    box-shadow:0 2px 6px -2px rgba(0,0,0,.8)}
+  .tap{margin-top:18px;font-size:13px;color:var(--gold);letter-spacing:.3px;
+    animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+
+  /* opening */
+  .gift.opening .lid{transform:translateY(-118px) rotate(-7deg);opacity:0}
+  .gift.opening .box{transform:translateY(7px) scale(.975)}
+  .gift.opening .ribbon-v,.gift.opening .ribbon-h{opacity:0;transition:opacity .4s}
+  .burst{position:absolute;left:50%;top:46%;width:20px;height:20px;transform:translate(-50%,-50%);
+    border-radius:50%;background:radial-gradient(circle,rgba(244,221,170,.95),rgba(227,189,124,0) 70%);
+    opacity:0;pointer-events:none}
+  .gift.opening .burst{animation:burst .9s ease-out forwards}
+  @keyframes burst{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}30%{opacity:.9}100%{opacity:0;transform:translate(-50%,-50%) scale(16)}}
+
+  /* reveal */
+  .reveal{width:100%;display:flex;flex-direction:column;gap:16px;align-items:stretch;margin-top:auto;margin-bottom:auto}
+  .reveal[hidden]{display:none}
+  .card{
+    position:relative;padding:26px 22px 24px;border-radius:22px;
+    background:linear-gradient(170deg, rgba(255,255,255,.075), rgba(255,255,255,.028));
+    border:1px solid var(--line);
+    box-shadow:0 30px 60px -34px #000, inset 0 1px 0 rgba(255,255,255,.08);
+    animation:rise .7s cubic-bezier(.2,.9,.2,1) both;
+  }
+  .card::before{content:"";position:absolute;inset:9px;border:1px solid rgba(227,189,124,.16);border-radius:15px;pointer-events:none}
+  .card-from{margin:0 0 14px;font-size:12px;color:var(--gold);letter-spacing:.6px}
+  .card-from b{color:var(--gold-soft);font-weight:500;font-size:13.5px}
+  .card-msg.len-2{font-size:18px;line-height:1.95}
+  .card-msg.len-3{font-size:16.5px;line-height:1.9}
+  .card-msg{
+    margin:0;font-family:"Amiri",Georgia,serif;font-size:20px;line-height:2.05;font-weight:400;
+    color:#f6f1e6;white-space:pre-wrap;overflow-wrap:anywhere;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .spark{position:absolute;width:6px;height:6px;border-radius:50%;background:var(--gold-soft);opacity:0;pointer-events:none}
+
+
+  /* ---------- gift variants ---------- */
+  .gift.is-tin{width:250px;height:190px}
+  .gift.is-tin .box{height:108px}
+  .gift.is-tin .lid{bottom:100px;height:42px}
+  .gift.is-tin .ribbon-h{top:30%}
+
+  .gift.is-env{width:242px;height:172px}
+  .gift.is-env .box{height:150px;border-radius:9px;background:linear-gradient(160deg,#1f425e,#0c2233)}
+  .gift.is-env .ribbon-v,.gift.is-env .ribbon-h{display:none}
+  .gift.is-env .lid{bottom:0;left:0;right:0;height:150px;border-radius:9px;background:none;box-shadow:none;
+    perspective:700px;transform-style:preserve-3d}
+  .gift.is-env .lid::before{content:"";position:absolute;top:0;left:0;width:0;height:0;
+    border-left:121px solid transparent;border-right:121px solid transparent;border-top:92px solid #2a5371;
+    transform-origin:top center;transition:transform .8s cubic-bezier(.4,.1,.3,1), opacity .5s .2s;
+    filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+  .gift.is-env .lid::after{content:"";position:absolute;left:50%;top:74px;width:28px;height:28px;border-radius:50%;
+    transform:translateX(-50%);background:radial-gradient(circle at 35% 30%,#fff4da,var(--ribbon));
+    box-shadow:0 3px 8px -3px rgba(0,0,0,.8);transition:opacity .35s}
+  .gift.is-env .bow{display:none}
+  .gift.is-env.opening .lid::before{transform:rotateX(-172deg);opacity:.75}
+  .gift.is-env.opening .lid::after{opacity:0}
+  .gift.is-env.opening .box{transform:translateY(4px) scale(.985)}
+  .gift.is-env .burst{top:56%}
+
+  #screen-error h2{font-size:19px;margin:6px 0 10px}
+  #screen-error .lede{margin-bottom:22px}
+  footer{margin-top:26px;text-align:center;font-size:11.5px;color:rgba(162,180,200,.5)}
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.001s !important;transition-duration:.001s !important}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ============ create ============ -->
+  <section id="screen-create" class="screen">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="9.5" width="18" height="11.5" rx="2" fill="#e3bd7c"/><rect x="2" y="5.5" width="20" height="4.5" rx="1.4" fill="#f4ddaa"/><rect x="10.7" y="5.5" width="2.6" height="15.5" fill="#b98c45"/><circle cx="12" cy="4.6" r="1.6" fill="#e3bd7c"/></svg>
+      </span>
+      <h1>هدية</h1>
+      <span class="tag">رسالة في صندوق</span>
+    </div>
+
+    <p class="lede">اكتب اسمك ورسالتك، واختار شكل الهدية. بعدها هيطلعلك <b>رابط واحد</b> تبعته لأي حد — يفتحها ويلاقي كلامك جوّاه.</p>
+
+    <form id="form" novalidate autocomplete="off">
+      <label class="field">
+        <span class="label">اسمك</span>
+        <input id="name" type="text" maxlength="24" placeholder="مثلاً: عمرو" enterkeyhint="next">
+      </label>
+
+      <label class="field">
+        <span class="label">رسالتك <span class="counter" id="counter">0 / 600</span></span>
+        <textarea id="message" maxlength="600" placeholder="اكتب اللي في قلبك… سطرين يكفّوا."></textarea>
+      </label>
+
+      <div class="field">
+        <span class="label">شكل الهدية</span>
+        <div class="chips" id="styles" role="radiogroup" aria-label="شكل الهدية">
+          <button type="button" class="chip is-on" data-style="box" role="radio" aria-checked="true"><span class="chip-art" aria-hidden="true"></span>صندوق</button>
+          <button type="button" class="chip" data-style="env" role="radio" aria-checked="false"><span class="chip-art art-env" aria-hidden="true"></span>مظروف</button>
+          <button type="button" class="chip" data-style="tin" role="radio" aria-checked="false"><span class="chip-art art-tin" aria-hidden="true"></span>علبة</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="label">لون الشريط</span>
+        <div class="swatches" id="swatches" role="radiogroup" aria-label="لون الشريط">
+          <button type="button" class="sw is-on" data-color="#c9a25a" style="background:#c9a25a" role="radio" aria-checked="true" aria-label="ذهبي"></button>
+          <button type="button" class="sw" data-color="#2f7a5c" style="background:#2f7a5c" role="radio" aria-checked="false" aria-label="أخضر"></button>
+          <button type="button" class="sw" data-color="#8e2f42" style="background:#8e2f42" role="radio" aria-checked="false" aria-label="عنابي"></button>
+          <button type="button" class="sw" data-color="#3563a8" style="background:#3563a8" role="radio" aria-checked="false" aria-label="كحلي"></button>
+          <button type="button" class="sw" data-color="#b8627a" style="background:#b8627a" role="radio" aria-checked="false" aria-label="وردي"></button>
+        </div>
+      </div>
+
+      <button class="btn-primary" type="submit">اعمل الهدية</button>
+      <p class="hint" id="formHint" hidden>اكتب رسالة الأول 🙏</p>
+    </form>
+
+    <div class="result" id="result" hidden>
+      <span class="label">الرابط جاهز</span>
+      <div class="linkrow">
+        <input id="link" type="text" readonly aria-label="رابط الهدية">
+        <button type="button" id="copy" class="btn-ghost">نسخ</button>
+      </div>
+      <div class="result-actions">
+        <a id="preview" class="btn-soft" href="#">افتح المعاينة</a>
+        <a id="wa" class="btn-soft wa" href="#" target="_blank" rel="noopener">ابعت واتساب</a>
+      </div>
+      <p class="tiny">الرسالة كلها جوّه الرابط نفسه — مفيش سيرفر ولا حساب، واللينك بيفضل شغال على طول.</p>
+    </div>
+  </section>
+
+  <!-- ============ gift ============ -->
+  <section id="screen-gift" class="screen" hidden>
+    <p class="from">هدية من <b id="fromName">—</b></p>
+
+    <button class="gift-wrap" id="giftBtn" type="button" aria-label="افتح الهدية">
+      <div class="gift" id="gift">
+        <div class="burst"></div>
+        <div class="box">
+          <div class="ribbon-v"></div>
+          <div class="ribbon-h"></div>
+        </div>
+        <div class="lid">
+          <div class="ribbon-v"></div>
+          <div class="bow"><i></i><i></i></div>
+        </div>
+      </div>
+      <span class="tap" id="tapHint">دوس على الصندوق يفتح ↓</span>
+    </button>
+
+    <div class="reveal" id="reveal" hidden>
+      <div class="card">
+        <p class="card-from">من <b id="cardFrom"></b></p>
+        <p class="card-msg" id="cardMsg"></p>
+      </div>
+      <a class="btn-soft" href="./" id="makeYours">اعمل هديتك انت كمان</a>
+    </div>
+  </section>
+
+  <!-- ============ error ============ -->
+  <section id="screen-error" class="screen" hidden>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="9.5" width="18" height="11.5" rx="2" fill="#e3bd7c"/><rect x="2" y="5.5" width="20" height="4.5" rx="1.4" fill="#f4ddaa"/><rect x="10.7" y="5.5" width="2.6" height="15.5" fill="#b98c45"/></svg>
+      </span>
+      <h1>هدية</h1>
+    </div>
+    <h2>الرابط مش كامل</h2>
+    <p class="lede">يبدو إن اللينك اتقطع وهو بيتبعت. جرّب تفتحه تاني من الرسالة الأصلية، أو اطلب من صاحبك يبعته تاني.</p>
+    <a class="btn-primary" href="./" style="text-align:center;text-decoration:none;display:block">اعمل هدية جديدة</a>
+  </section>
+
+  <footer>هدية · رابط واحد، رسالة كاملة</footer>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var DEFAULT_STYLE = "box";
+  var DEFAULT_RIBBON = "#c9a25a";
+
+  var $ = function(id){ return document.getElementById(id); };
+  var state = { style: DEFAULT_STYLE, ribbon: DEFAULT_RIBBON, data: null };
+
+  /* ---------- encode / decode (base64url of UTF-8 JSON) ---------- */
+  function b64urlEncode(str){
+    var bytes = new TextEncoder().encode(str), bin = "";
+    for (var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function b64urlDecode(s){
+    s = s.replace(/-/g,"+").replace(/_/g,"/");
+    while (s.length % 4) s += "=";
+    var bin = atob(s), bytes = new Uint8Array(bin.length);
+    for (var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  function pack(obj){
+    var slim = {};
+    for (var k in obj){ if (obj[k] !== "" && obj[k] != null) slim[k] = obj[k]; }
+    if (slim.s === DEFAULT_STYLE) delete slim.s;
+    if (slim.r === DEFAULT_RIBBON) delete slim.r;
+    return b64urlEncode(JSON.stringify(slim));
+  }
+  function unpack(str){
+    var o = JSON.parse(b64urlDecode(str));
+    return { n: String(o.n||"").slice(0,40), m: String(o.m||"").slice(0,600),
+             s: (o.s==="env"||o.s==="tin") ? o.s : "box",
+             r: /^#[0-9a-f]{6}$/i.test(o.r||"") ? o.r : DEFAULT_RIBBON };
+  }
+
+  /* ---------- creator ---------- */
+  var nameEl = $("name"), msgEl = $("message"), counter = $("counter"), hint = $("formHint");
+
+  msgEl.addEventListener("input", function(){
+    counter.textContent = msgEl.value.length + " / 600";
+    if (msgEl.value.trim()) hint.hidden = true;
+  });
+
+  $("styles").addEventListener("click", function(e){
+    var b = e.target.closest(".chip"); if (!b) return;
+    [].forEach.call(this.querySelectorAll(".chip"), function(c){
+      c.classList.toggle("is-on", c === b); c.setAttribute("aria-checked", c === b ? "true" : "false");
+    });
+    state.style = b.dataset.style;
+  });
+
+  $("swatches").addEventListener("click", function(e){
+    var b = e.target.closest(".sw"); if (!b) return;
+    [].forEach.call(this.querySelectorAll(".sw"), function(s){
+      s.classList.toggle("is-on", s === b); s.setAttribute("aria-checked", s === b ? "true" : "false");
+    });
+    state.ribbon = b.dataset.color;
+  });
+
+  function baseUrl(){
+    var u = location.origin + location.pathname;
+    if (location.protocol === "file:") u = "https://atefamr998-del.github.io/hadiya/index.html";
+    return u;
+  }
+
+  $("form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var msg = msgEl.value.trim();
+    if (!msg){ hint.hidden = false; msgEl.focus(); return; }
+    var payload = pack({ n: nameEl.value.trim(), m: msg, s: state.style, r: state.ribbon });
+    var url = baseUrl() + "#g=" + payload;
+    var res = $("result");
+    $("link").value = url;
+    $("preview").href = url;
+    $("wa").href = "https://wa.me/?text=" + encodeURIComponent("وصلتك هدية صغيرة 🎁\n" + url);
+    res.hidden = false;
+    res.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+
+  $("copy").addEventListener("click", function(){
+    var inp = $("link"), btn = this;
+    function done(){ var t = btn.textContent; btn.textContent = "اتنسخ ✓"; setTimeout(function(){ btn.textContent = t; }, 1600); }
+    function fallback(){ inp.select(); inp.setSelectionRange(0, 99999); try{ document.execCommand("copy"); done(); }catch(err){} }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(inp.value).then(done, fallback);
+    } else fallback();
+  });
+
+  /* ---------- recipient ---------- */
+  function applyStyle(){
+    var g = $("gift");
+    g.style.setProperty("--ribbon", state.data.r);
+    g.classList.toggle("is-env", state.data.s === "env");
+    g.classList.toggle("is-tin", state.data.s === "tin");
+  }
+
+  function showGift(data){
+    state.data = data;
+    $("screen-create").hidden = true;
+    $("screen-error").hidden = true;
+    $("screen-gift").hidden = false;
+    document.title = "وصلتك هدية" + (data.n ? " من " + data.n : "");
+    $("fromName").textContent = data.n || "صاحبك";
+    $("cardFrom").textContent = data.n || "صاحبك";
+    $("cardMsg").textContent = data.m;
+    var L = data.m.length;
+    $("cardMsg").classList.toggle("len-2", L > 240 && L <= 420);
+    $("cardMsg").classList.toggle("len-3", L > 420);
+    var label = data.s === "env" ? "المظروف" : (data.s === "tin" ? "العلبة" : "الصندوق");
+    $("tapHint").textContent = "دوس على " + label + " تفتحها";
+    applyStyle();
+
+    var opened = false;
+    $("giftBtn").addEventListener("click", function(){
+      if (opened) return; opened = true;
+      var g = $("gift");
+      g.classList.add("opening");
+      $("tapHint").style.opacity = "0";
+      setTimeout(function(){
+        $("reveal").hidden = false;
+        $("screen-gift").querySelector(".from").style.display = "none";
+        $("giftBtn").style.display = "none";
+        $("reveal").scrollIntoView({behavior:"smooth", block:"center"});
+      }, 780);
+    });
+  }
+
+  function showError(){
+    $("screen-create").hidden = true;
+    $("screen-gift").hidden = true;
+    $("screen-error").hidden = false;
+  }
+
+  /* ---------- route ---------- */
+  var hash = location.hash.replace(/^#/, "");
+  if (hash.indexOf("g=") === 0){
+    try { showGift(unpack(hash.slice(2))); }
+    catch(err){ showError(); }
+  }
+})();
+</script>
+</body>
+</html>
